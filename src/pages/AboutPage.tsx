@@ -1,11 +1,9 @@
 import { About } from "../components/About";
-import { GlobalDistributionNetwork } from "../components/GlobalDistributionNetwork";
 
 export function AboutPage() {
   return (
     <div className="pt-24 min-h-screen bg-brand-bg">
       <About />
-      <GlobalDistributionNetwork />
 
       <section className="py-24 px-6 max-w-7xl mx-auto">
         <div className="grid md:grid-cols-2 gap-16 lg:gap-24 items-center">

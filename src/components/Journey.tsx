@@ -1,116 +1,127 @@
 import { motion } from "motion/react";
+import { 
+  FileText, 
+  PenTool, 
+  Image as ImageIcon, 
+  LayoutTemplate, 
+  Rocket, 
+  Globe 
+} from "lucide-react";
+import { useState } from "react";
 
 const steps = [
   {
     id: 1,
-    icon: "📄",
-    title: "Manuscript Submission",
-    description:
-      "Submit your manuscript for professional evaluation and planning.",
+    icon: FileText,
+    title: "Submission",
+    description: "Submit your finished manuscript for professional evaluation and holistic campaign planning.",
   },
   {
     id: 2,
-    icon: "✍️",
-    title: "Professional Editing",
-    description:
-      "Our editors refine grammar, structure, clarity, and readability.",
+    icon: PenTool,
+    title: "Editing",
+    description: "Our world-class editorial team refines grammar, story structure, clarity, and overall readability.",
   },
   {
     id: 3,
-    icon: "🎨",
+    icon: ImageIcon,
     title: "Cover Design",
-    description: "Premium custom cover design tailored to your genre.",
+    description: "Award-winning designers craft a custom, premium cover perfectly tailored to genre expectations.",
   },
   {
     id: 4,
-    icon: "📚",
+    icon: LayoutTemplate,
     title: "Formatting",
-    description: "Print and eBook formatting optimized for all platforms.",
+    description: "Exquisite print and eBook interior layouts optimized for flawless reading across all platforms.",
   },
   {
     id: 5,
-    icon: "🚀",
+    icon: Rocket,
     title: "Publishing",
-    description: "Publish across Amazon, IngramSpark, Apple Books, and more.",
+    description: "Your book goes live across Amazon, IngramSpark, Apple Books, and other major retailers.",
   },
   {
     id: 6,
-    icon: "🌎",
-    title: "Global Distribution",
-    description:
-      "Reach readers worldwide through retail, libraries, and digital stores.",
+    icon: Globe,
+    title: "Distribution",
+    description: "Global reach to physical bookstores, digital storefronts, and major library catalogs.",
   },
 ];
 
 export function Journey() {
-  return (
-    <section className="py-24 md:py-32 bg-brand-navy text-white relative overflow-hidden">
-      {/* Background layer */}
-      <div className="absolute inset-0 opacity-[0.03] bg-[url('https://images.unsplash.com/photo-1544947950-fa07a98d237f?q=80&w=2000&auto=format&fit=crop')] bg-cover bg-center mix-blend-overlay"></div>
+  const [hoveredStep, setHoveredStep] = useState<number | null>(null);
 
-      <div className="max-w-[1400px] mx-auto px-6 relative z-10">
-        <div className="mb-24 text-center max-w-3xl mx-auto">
+  return (
+    <section className="py-24 md:py-32 bg-[#F8F6F2] relative overflow-hidden">
+      <div className="max-w-7xl mx-auto px-6 relative z-10">
+        <div className="mb-20 text-center max-w-3xl mx-auto">
           <motion.h2
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-4xl md:text-5xl lg:text-6xl font-serif font-medium mb-6"
+            className="text-4xl md:text-5xl lg:text-6xl font-serif text-brand-navy mb-6"
           >
-            Your Publishing Journey
+            Your Publishing <span className="font-script text-brand-accent text-5xl md:text-[5rem] font-normal">Journey</span>
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-lg md:text-xl font-light text-white/80 leading-relaxed"
+            className="text-lg md:text-xl font-light text-brand-text/70 leading-relaxed"
           >
-            From manuscript to worldwide distribution, PS Publishing guides you
-            through every step of the publishing process.
+            From raw manuscript to worldwide distribution, we guide you through every milestone in the publishing process.
           </motion.p>
         </div>
 
         <div className="relative">
-          {/* Connector Line (Desktop/Tablet) */}
-          <div className="hidden lg:block absolute top-[100px] left-[8%] right-[8%] h-[1px] bg-brand-accent/30 z-0"></div>
-          <div className="hidden md:block lg:hidden absolute top-[100px] left-[15%] right-[15%] h-[1px] bg-brand-accent/30 z-0"></div>
-          <div className="hidden md:block lg:hidden absolute top-[440px] left-[15%] right-[15%] h-[1px] bg-brand-accent/30 z-0"></div>
+          {/* Connector Line (Desktop only) */}
+          <div className="hidden lg:block absolute top-[45px] left-[8%] right-[8%] h-[2px] bg-brand-text/5 z-0"></div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-8 lg:gap-6 relative z-10">
+          <div className="flex flex-col lg:flex-row justify-between gap-12 lg:gap-4 relative z-10">
             {steps.map((step, i) => (
               <motion.div
                 key={i}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.1, duration: 0.6, ease: "easeOut" }}
-                className="group flex flex-col items-center text-center bg-white/5 backdrop-blur-sm border border-white/10 rounded-sm p-6 lg:p-5 xl:p-8 hover:bg-white/10 hover:border-brand-accent/50 transition-all duration-500 hover:-translate-y-2 relative"
+                transition={{ delay: i * 0.1, duration: 0.6 }}
+                onMouseEnter={() => setHoveredStep(step.id)}
+                onMouseLeave={() => setHoveredStep(null)}
+                className="flex-1 flex flex-col items-center text-center group cursor-pointer"
               >
-                {/* Visual Connector Dot */}
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-4 h-4 rounded-full border-2 border-brand-accent bg-brand-navy hidden md:block group-hover:scale-150 transition-transform duration-500 shadow-[0_0_15px_rgba(189,159,103,0.5)]"></div>
-                <div className="absolute top-1/2 -left-4 -translate-y-1/2 w-4 h-4 rounded-full border-2 border-brand-accent bg-brand-navy md:hidden group-hover:scale-150 transition-transform duration-500 shadow-[0_0_15px_rgba(189,159,103,0.5)]"></div>
-
-                <div className="w-16 h-16 xl:w-20 xl:h-20 rounded-full bg-brand-accent/10 border border-brand-accent/20 flex items-center justify-center text-3xl mb-6 group-hover:bg-brand-accent/20 transition-colors duration-500">
-                  {step.icon}
+                {/* Icon Container */}
+                <div className="relative mb-6">
+                  <div className={`w-24 h-24 rounded-full flex items-center justify-center transition-all duration-500 relative z-10 ${hoveredStep === step.id ? 'bg-brand-navy text-white shadow-xl scale-110' : 'bg-white text-brand-navy border border-black/5 shadow-sm'}`}>
+                    <step.icon className="w-8 h-8" strokeWidth={1.5} />
+                  </div>
+                  {/* Outer glow on hover */}
+                  <div className={`absolute inset-0 rounded-full bg-brand-accent transition-all duration-500 blur-xl opacity-0 ${hoveredStep === step.id ? 'opacity-30 scale-150' : ''}`}></div>
                 </div>
 
-                <span className="text-brand-accent font-sans text-xs xl:text-sm tracking-widest font-semibold uppercase mb-4 block">
-                  STEP 0{step.id}
-                </span>
-
-                <h3 className="font-serif font-bold text-lg xl:text-xl mb-4 leading-snug">
-                  {step.title}
-                </h3>
-
-                <p className="text-white/70 font-sans font-normal text-sm leading-relaxed">
-                  {step.description}
-                </p>
+                <div className="flex flex-col items-center">
+                  <span className={`text-xs font-bold tracking-widest uppercase transition-colors duration-300 mb-3 ${hoveredStep === step.id ? 'text-brand-accent' : 'text-brand-text/40'}`}>
+                    Step 0{step.id}
+                  </span>
+                  <h3 className={`font-serif text-xl md:text-2xl font-bold transition-all duration-300 ${hoveredStep === step.id ? 'text-brand-navy -translate-y-1' : 'text-brand-navy mb-2'}`}>
+                    {step.title}
+                  </h3>
+                  
+                  {/* Expanded info on hover */}
+                  <div className={`overflow-hidden transition-all duration-500 ${hoveredStep === step.id ? 'max-h-40 opacity-100 mt-3' : 'max-h-0 opacity-0 lg:hidden'}`}>
+                    <p className="text-sm text-brand-text/70 leading-relaxed max-w-[200px]">
+                      {step.description}
+                    </p>
+                  </div>
+                  
+                  {/* Keep text visible on mobile since there is no hover */}
+                  <p className="text-sm text-brand-text/70 leading-relaxed mt-2 lg:hidden">
+                    {step.description}
+                  </p>
+                </div>
               </motion.div>
             ))}
           </div>
-
-          {/* Mobile vertical line */}
-          <div className="md:hidden absolute top-0 bottom-0 left-[-4px] w-[1px] bg-brand-accent/30 z-0"></div>
         </div>
       </div>
     </section>
